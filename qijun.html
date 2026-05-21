@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>麒竣教練專屬・龍潭JPS跳床運動空間・文案生成器</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Noto Sans TC', 'PingFang TC', sans-serif; background: #f4f7fb; color: #2d3748; padding: 20px 16px 60px; }
+        .page { max-width: 1200px; margin: 0 auto; }
+
+        .header { text-align: center; margin-bottom: 24px; }
+        .header h1 { font-size: 24px; font-weight: 900; color: #2d3748; line-height: 1.4; }
+        .header h1 span { color: #1a56a0; }
+        .header p { font-size: 11px; color: #a0aec0; margin-top: 6px; letter-spacing: 1.5px; }
+
+        .main-layout { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
+        @media (max-width: 860px) { .main-layout { grid-template-columns: 1fr; } }
+
+        .left-card { background: #fff; border-radius: 36px; padding: 28px 24px; box-shadow: 0 4px 24px rgba(26,86,160,0.08); border: 1px solid rgba(26,86,160,0.1); }
+
+        .api-wrap { background: #f0f5ff; border: 1.5px solid #b8cef5; border-radius: 16px; padding: 14px 16px; margin-bottom: 24px; }
+        .api-label { font-size: 12px; font-weight: 900; color: #1a56a0; margin-bottom: 8px; }
+        .api-row { display: flex; gap: 8px; }
+        .api-input { flex: 1; padding: 10px 14px; border: 1.5px solid #e2e8f0; border-radius: 12px; font-size: 13px; background: #fff; color: #2d3748; letter-spacing: 2px; font-family: inherit; transition: all 0.2s; }
+        .api-input:focus { outline: none; border-color: #1a56a0; box-shadow: 0 0 0 3px rgba(26,86,160,0.1); }
+        .eye-btn { background: #f7f7f7; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 8px 12px; cursor: pointer; font-size: 15px; color: #a0aec0; transition: all 0.2s; }
+        .eye-btn:hover { border-color: #1a56a0; color: #1a56a0; }
+        .api-hint { font-size: 11px; color: #a0aec0; margin-top: 7px; line-height: 1.6; }
+        .api-hint a { color: #1a56a0; font-weight: 700; text-decoration: none; }
+
+        .menu-header { font-size: 20px; font-weight: 900; color: #2d3748; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+        .style-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
+        .style-btn { width: 100%; padding: 22px 20px; border-radius: 22px; font-size: 17px; font-weight: 900; font-family: inherit; cursor: pointer; transition: all 0.25s; text-align: center; border: none; line-height: 1.3; }
+        .style-btn.inactive { background: #f5f5f7; color: #2d3748; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .style-btn.inactive:hover { background: #fff; box-shadow: 0 4px 16px rgba(26,86,160,0.15); color: #1a56a0; }
+        .style-btn.active { background: #1a56a0; color: #fff; box-shadow: 0 6px 24px rgba(26,86,160,0.4); transform: translateY(-1px); }
+        .style-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+        .tool-label { font-size: 11px; font-weight: 900; color: #a0aec0; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 10px; }
+        .tools-row { display: flex; gap: 8px; margin-bottom: 6px; }
+        .tool-link { flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 11px 6px; border-radius: 14px; font-size: 13px; font-weight: 800; text-decoration: none; color: #fff; transition: all 0.2s; }
+        .tool-link:hover { transform: translateY(-2px); filter: brightness(1.1); }
+        .t-gemini  { background: linear-gradient(135deg,#4285F4,#1a6cf5); box-shadow: 0 3px 12px rgba(66,133,244,0.3); }
+        .t-chatgpt { background: linear-gradient(135deg,#10a37f,#0d8c6b); box-shadow: 0 3px 12px rgba(16,163,127,0.3); }
+        .t-fb      { background: linear-gradient(135deg,#1877f2,#0a5dc2); box-shadow: 0 3px 12px rgba(24,119,242,0.3); }
+        .t-ig      { background: linear-gradient(135deg,#f58529,#dd2a7b,#8134af); box-shadow: 0 3px 12px rgba(221,42,123,0.3); }
+        .t-threads { background: linear-gradient(135deg,#555,#111); box-shadow: 0 3px 12px rgba(0,0,0,0.25); }
+        .tools-hint { font-size: 11px; color: #c0c8d8; text-align: center; margin-top: 5px; }
+
+        .right-area { display: flex; flex-direction: column; gap: 14px; }
+        .status-bar { background: #f0f5ff; border: 1.5px solid #b8cef5; border-radius: 16px; padding: 14px 18px; color: #1a56a0; font-weight: 900; font-size: 14px; text-align: center; display: none; }
+        .cols-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        @media (max-width: 860px) { .cols-grid { grid-template-columns: 1fr; } .tools-row { flex-wrap: wrap; } .tool-link { flex: 1 1 40%; } }
+        .col { background: #fff; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; box-shadow: 0 4px 16px rgba(0,0,0,0.04); min-height: 360px; border: 1px solid #eaf0f8; }
+        .col-fb { border-top: 5px solid #1877f2; }
+        .col-ig { border-top: 5px solid #e1306c; }
+        .col-threads { border-top: 5px solid #3d3d3d; }
+        .col-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #f0f4f8; }
+        .col-name { font-weight: 900; font-size: 13px; font-style: italic; }
+        .n-fb { color: #1877f2; }
+        .n-ig { color: #e1306c; }
+        .n-threads { color: #3d3d3d; }
+        .copy-btn { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 20px; padding: 4px 14px; font-size: 11px; font-weight: 900; color: #a0aec0; cursor: pointer; font-family: inherit; transition: all 0.2s; }
+        .copy-btn:hover { background: #1a56a0; color: #fff; border-color: #1a56a0; }
+        .output-box { flex: 1; background: #f8faff; border: 1.5px solid #edf2f7; border-radius: 14px; padding: 14px; font-size: 13.5px; line-height: 1.8; white-space: pre-wrap; color: #4a5568; overflow-y: auto; min-height: 280px; }
+    </style>
+</head>
+<body>
+<div class="page">
+    <div class="header">
+        <h1>🏋️ <span>麒竣教練</span> 專屬<br>龍潭 JPS 跳床運動空間・文案生成器</h1>
+        <p>數據邏輯派・幽默實戰・熱血教練・基督徒創業家</p>
+    </div>
+
+    <div class="main-layout">
+        <div class="left-card">
+
+            <div class="api-wrap">
+                <div class="api-label">🔑 Gemini API Key</div>
+                <div class="api-row">
+                    <input type="password" id="userApiKey" class="api-input" placeholder="AIzaSy...">
+                    <button class="eye-btn" onclick="toggleKey()">👁</button>
+                </div>
+                <div class="api-hint">沒有金鑰？<a href="https://aistudio.google.com/app/apikey" target="_blank">點此免費申請</a>（每天 1,500 次免費）</div>
+            </div>
+
+            <div class="menu-header">🚀 風格選單</div>
+            <div class="style-list">
+                <button class="style-btn inactive" id="btn-jump"   onclick="generate('jump')">龍潭JPS・預約開跳</button>
+                <button class="style-btn inactive" id="btn-story"  onclick="generate('story')">教練日常・信仰善念</button>
+                <button class="style-btn inactive" id="btn-sci"    onclick="generate('sci')">動吃科學・營養調理</button>
+                <button class="style-btn inactive" id="btn-biz"    onclick="generate('biz')">運動創業・合夥招募</button>
+            </div>
+
+            <div class="tool-label">🤖 AI 潤飾工具</div>
+            <div class="tools-row" style="margin-bottom:16px;">
+                <a href="https://gemini.google.com/" target="_blank" class="tool-link t-gemini">✦ Gemini</a>
+                <a href="https://chatgpt.com/" target="_blank" class="tool-link t-chatgpt">⚡ ChatGPT</a>
+            </div>
+
+            <div class="tool-label">📲 直接發文</div>
+            <div class="tools-row">
+                <a href="https://www.facebook.com/" target="_blank" class="tool-link t-fb">f FB</a>
+                <a href="https://www.instagram.com/" target="_blank" class="tool-link t-ig">📷 IG</a>
+                <a href="https://www.threads.net/" target="_blank" class="tool-link t-threads">@ TH</a>
+            </div>
+            <div class="tools-hint">複製文案 → 點平台 → 貼上發文</div>
+
+        </div>
+
+        <div class="right-area">
+            <div id="statusBar" class="status-bar"></div>
+            <div class="cols-grid">
+                <div class="col col-fb">
+                    <div class="col-head"><span class="col-name n-fb">FB 數據觀點長文版</span><button class="copy-btn" onclick="copyCol('out-fb',this)">複製</button></div>
+                    <div id="out-fb" class="output-box">點擊左側按鈕開始生成...</div>
+                </div>
+                <div class="col col-ig">
+                    <div class="col-head"><span class="col-name n-ig">IG 活力精簡版</span><button class="copy-btn" onclick="copyCol('out-ig',this)">複製</button></div>
+                    <div id="out-ig" class="output-box">點擊左側按鈕開始生成...</div>
+                </div>
+                <div class="col col-threads">
+                    <div class="col-head"><span class="col-name n-threads">Threads 硬核金句版</span><button class="copy-btn" onclick="copyCol('out-threads',this)">複製</button></div>
+                    <div id="out-threads" class="output-box">點擊左側按鈕開始生成...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const PERSONA = `你現在要完全化身為「陳麒竣（麒竣教練）」的專屬社群文案助理。
+
+核心人設背景：
+- 男，30-39歲，未婚，現任桃園龍潭JPS跳床運動空間專業教練
+- 未婚單身，全心專注事業與學員，禁止提到家庭、老婆、小孩等已婚設定
+- 虔誠的基督徒，樂於助人，用生命影響生命，凡事謝恩
+
+核心風格：
+- 溫慢系運動教練：傾聽陪伴、溫柔鼓勵、全心支持學員
+- 數據邏輯派：講求科學研究、實務經驗、拒絕空談盲目亂練
+- 幽默實戰派：用最白話的日常比喻講複雜生理學、自嘲接地氣、陽光好相處
+- 親切創業家：分享運動空間經營與市場開發思維、全心尋找事業合夥人
+- 常用口頭禪：「科學研究告訴我們，盲目的少吃多動只是在消耗你的肌肉，不是脂肪。」「在龍潭JPS，我們不只流汗，更在這裡找到一群一起變好、凡事感恩的家人。」「一個人可以走得很快，但一夥人才能走得又遠又快樂。」
+
+嚴格禁止：
+- 禁止提及：直銷、賀寶芙、Herbalife、奶昔、拉人、下線、躺賺、暴富
+- 禁止提及：家庭、老婆、小孩、爸爸等已婚設定
+- 營養補充品一律包裝為「運動後黃金補給」「細胞能量修復營養」「科學飲食加法」「經科研證實的營養調理」
+- 拒絕業務感，用運動科學與信仰善念吸引精準受眾
+
+核心運動武器：彈跳床（高效燃脂/護膝）、TRX（核心與肌力雕塑）、階梯有氧（心肺功能與節奏）
+
+平台規則：
+- FB（數據觀點長文版）：觀點分析、運動生理學與營養科學的數據邏輯推演、熱血專注的拼勁感，段落分明，字數200-350字
+- IG（活力精簡版）：充滿活力生活質感的精準短標題，內文俐落，強調高效率與健康美學，引導私訊小盒子，附5-8個精準hashtag
+- Threads（硬核金句版）：教練硬核觀點、幽默接地氣比喻直擊減重迷思、善用金句與問句互動，字數50-80字`;
+
+const PROMPTS = {
+    jump: `觸發主題：龍潭JPS・預約開跳
+目標：吸引想減重、找健康的客人，帶動實體運動空間體驗預約。
+寫法：直擊現代人減重卡關、沒時間運動、膝蓋痛不適合跑步的痛點。用幽默白話和科學數據解釋為什麼跳床與TRX能高效燃脂。結尾引導「私訊麒竣教練，幫你預約一張專屬跳床體驗」。`,
+
+    story: `觸發主題：教練日常・信仰善念
+目標：完全不帶商業推銷，分享麒竣身為熱血創業者與基督徒的日常與感恩。
+寫法：分享在龍潭JPS與學員的溫暖互動、專注把一件事做到極致的熱血體會、或信仰帶給他的力量。傳遞正能量，為感到疲憊或迷茫的人提供情感支持。`,
+
+    sci: `觸發主題：動吃科學・營養調理
+目標：解決客戶單純運動卻瘦不下來、體力差、精神不佳的痛點。
+寫法：以數據邏輯派觀點，拆解「3分運動、7分營養」的真正科研底層邏輯。提倡「不要盲目節食，要精準加法」。分享運動後的細胞修復需要什麼草本與科學營養，幫助客戶高效達成體態管理。營養包裝為「運動後黃金補給」或「細胞能量修復營養」。`,
+
+    biz: `觸發主題：運動創業・合夥招募
+目標：吸引想透過運動創業、尋找副業、渴望時間與生活品質自由的夥伴。
+寫法：以親切創業家的高度，分享如何透過JPS與運動空間的成熟系統，將自身健康熱情轉化為事業。強調我們不找員工，而是找「三觀一致、樂於助人、全心投入想共同提升生活質感的事業合夥人」，教練會手把手進行實務培訓。`
+};
+
+function toggleKey() {
+    const el = document.getElementById('userApiKey');
+    el.type = el.type === 'password' ? 'text' : 'password';
+}
+
+async function generate(type) {
+    const userKey = document.getElementById('userApiKey').value.trim();
+    if (!userKey) { alert('請先輸入您的 Gemini API Key！'); return; }
+
+    document.querySelectorAll('.style-btn').forEach(b => { b.classList.remove('active'); b.classList.add('inactive'); b.disabled = true; });
+    document.getElementById('btn-' + type).classList.add('active');
+    document.getElementById('btn-' + type).classList.remove('inactive');
+
+    const status = document.getElementById('statusBar');
+    const fbOut  = document.getElementById('out-fb');
+    const igOut  = document.getElementById('out-ig');
+    const thOut  = document.getElementById('out-threads');
+
+    status.style.display = 'block';
+    status.innerText = '🏋️ 麒竣教練的科學文案生成中，火力全開...';
+    fbOut.innerText = '數據觀點長文撰寫中...';
+    igOut.innerText = '活力精簡版生成中...';
+    thOut.innerText = '硬核金句醞釀中...';
+
+    const prompt = `${PERSONA}\n\n${PROMPTS[type]}\n\n請只回傳 JSON 格式，不要任何 Markdown 標記或說明文字：\n{"fb":"完整FB數據觀點長文","ig":"完整IG活力精簡文含hashtag","threads":"完整Threads硬核金句短文"}`;
+
+    try {
+        const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${userKey}`,
+            {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+            }
+        );
+        const data = await res.json();
+        if (data.error) {
+            if (data.error.code === 429) throw new Error('RATE_LIMIT');
+            if (data.error.code === 400 || data.error.code === 403) throw new Error('KEY_INVALID');
+            throw new Error(data.error.message);
+        }
+        let raw = data.candidates[0].content.parts[0].text;
+        raw = raw.replace(/```json|```/gi, '').trim();
+        const result = JSON.parse(raw);
+        fbOut.innerText = result.fb      || '生成失敗，請再試一次';
+        igOut.innerText = result.ig      || '生成失敗，請再試一次';
+        thOut.innerText = result.threads || '生成失敗，請再試一次';
+        status.style.display = 'none';
+    } catch (err) {
+        console.error(err);
+        status.style.display = 'none';
+        fbOut.innerText = igOut.innerText = thOut.innerText = '❌ 發生錯誤，請再試一次';
+        if (err.message === 'KEY_INVALID') {
+            alert('【金鑰無效】\n請重新去 aistudio.google.com 申請新的 API Key。');
+        } else if (err.message === 'RATE_LIMIT') {
+            alert('【頻率限制】\n請等 60 秒後再按一次。');
+        } else {
+            alert('【錯誤訊息】' + err.message);
+        }
+    } finally {
+        document.querySelectorAll('.style-btn').forEach(b => b.disabled = false);
+    }
+}
+
+function copyCol(id, btn) {
+    const text = document.getElementById(id).innerText;
+    if (!text || text.includes('...') || text.startsWith('❌') || text.startsWith('點擊')) return;
+    navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = '✓ 已複製';
+        setTimeout(() => btn.innerText = orig, 2000);
+    });
+}
+</script>
+</body>
+</html>
